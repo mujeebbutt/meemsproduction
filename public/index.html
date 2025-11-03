@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="clapperboard_4808320.png" type="image/png">
+  <title>Meems Productions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@preline/preline@2.0.0/dist/preline.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: white;
+      background: #0a0a0a;
+      scroll-behavior: smooth;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .icon img {
+      height: 40px;
+      /* adjust size to match text */
+      width: auto;
+      /* keep proportions */
+      object-fit: contain;
+      margin-right: 8px;
+      /* space between icon and text */
+      transition: transform 0.3s ease;
+    }
+
+    .icon img:hover {
+      transform: scale(1.1);
+      /* subtle zoom effect on hover */
+    }
+
+    .gradient-text {
+      background: linear-gradient(45deg, #ff7a18, #ffb347);
+      /* orange gradient */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+    }
+
+    .sticky-nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0);
+      /* transparent */
+      transition: all 0.3s ease;
+    }
+
+    .sticky-nav.scrolled {
+      background: rgba(0, 0, 0, 0.3);
+      /* slight darkening when scrolled */
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #FF4D4D 0%, #F9CB28 100%);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .scroll-arrow {
+      animation: bounce 2s infinite;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-20px);
+      }
+
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* =======================
+   ABOUT ME / TEAM SECTION
+   ======================= */
+    #team {
+      padding: 10rem 1.5rem;
+      /* taller, more balanced */
+      background: linear-gradient(to bottom, #0a0a0a, #111111);
+    }
+
+    #team .team-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    #team .team-info {
+      flex: 1 1 500px;
+      color: #ccc;
+    }
+
+    #team .team-info h2 {
+      font-size: 4.5rem;
+      /* slightly bigger */
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #FF4D4D 0%, #F9CB28 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    #team .team-info p {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 550px;
+    }
+
+    #team .team-info .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    #team .team-info .social-links a {
+      font-size: 2rem;
+      color: #aaa;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    #team .team-info .social-links a:hover {
+      color: white;
+      transform: scale(1.25) rotate(-5deg);
+    }
+
+    /* IMAGE STYLING */
+    #team .team-image {
+      flex: 1 1 450px;
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    #team .team-image img {
+      border-radius: 1.5rem;
+      max-width: 100%;
+      object-fit: cover;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      /* stronger shadow */
+      filter: contrast(1.25) brightness(1.05);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      /* Removed border for cleaner aesthetic */
+    }
+
+    #team .team-image img:hover {
+      transform: scale(1.05) rotate(1deg);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9);
+      /* depth on hover */
+    }
+
+    /* subtle glow behind image */
+    #team .team-image::after {
+      content: '';
+      position: absolute;
+      inset: -1.5rem;
+      background: linear-gradient(135deg, #FF4D4D, #F9CB28);
+      opacity: 0.15;
+      /* more subtle glow */
+      filter: blur(60px);
+      border-radius: 2rem;
+      z-index: -1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      #team .team-container {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      #team .team-info {
+        text-align: center;
+      }
+
+      #team .team-image {
+        justify-content: center;
+        max-width: 350px;
+        margin-bottom: 2rem;
+      }
+    }
+
+
+    /* =======================
+   SERVICE CARDS
+   ======================= */
+    .service-card {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      transition: all 0.5s ease;
+    }
+
+    .service-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+
+    .service-card:hover .service-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .service-card-front,
+    .service-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+    }
+
+    .service-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* =======================
+   PORTFOLIO
+   ======================= */
+    .portfolio-item {
+      transition: all 0.3s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: scale(1.02);
+    }
+
+    /* =======================
+   LIGHTBOX
+   ======================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    /* =======================
+   FILTER BUTTON
+   ======================= */
+    .filter-active {
+      background: linear-gradient(90deg, #FF4D4D 0%, #F9CB28 100%);
+      color: black;
+      font-weight: 600;
+    }
+
+    /* =======================
+   RESPONSIVE
+   ======================= */
+    /* Responsive adjustments for tablets and phones */
+@media (max-width: 1024px) {
+  #team .team-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  #team .team-info {
+    text-align: center;
+    max-width: 90%;
+  }
+
+  #team .team-image {
+    justify-content: center;
+    max-width: 350px;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Extra fine-tuning for mobile phones */
+@media (max-width: 768px) {
+  #team {
+    padding: 4rem 1rem;
+  }
+
+  #team .team-info h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  #team .team-info p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  #team .team-image img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Sticky Navigation -->
+  <nav class="sticky-nav py-4 px-6 md:px-12 flex justify-between items-center bg-black/80 backdrop-blur-sm">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center space-x-2">
+            <span class="gradient-text text-xl font-bold">MEEMS</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center space-x-10">
+      <a href="#home" class="nav-link hover:text-red-500 transition-colors duration-300">Home</a>
+      <a href="#about-me" class="nav-link hover:text-red-500 transition-colors duration-300">About Me</a>
+      <a href="#services" class="nav-link hover:text-red-500 transition-colors duration-300">Services</a>
+      <a href="#portfolio" class="nav-link hover:text-red-500 transition-colors duration-300">Work</a>
+      <a href="#contact" class="nav-link hover:text-red-500 transition-colors duration-300">Contact</a>
+    </div>
+
+    <!-- CTA Button -->
+    <button onclick="window.location.href='#contact'"
+      class="glow-button bg-gradient-to-r from-red-500 to-yellow-400 hover:from-yellow-400 hover:to-red-500 transition-all duration-300 px-6 py-2 rounded-full text-sm font-semibold text-black shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2">
+      Get a Free Edit
+    </button>
+  </nav>
+
+
+
+  <!-- Hero Section -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <video autoplay muted loop class="hero-video">
+      <source src="hero secion.mp4" type="video/mp4">
+    </video>
+
+    <div class="text-center px-4 z-10 max-w-4xl">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">Turning Footage Into Stories That Stick</h1>
+      <p class="text-xl md:text-2xl mb-8">Video Editing × Motion Design × Brand Identity</p>
+      <a href="#about-me" class="scroll-arrow inline-block mt-16 text-3xl animate-bounce">↓</a>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about-me" class="py-32 px-6 md:px-12 bg-gradient-to-b from-black to-gray-900">
+    <div class="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12">
+
+      <!-- Intro & Links (Left) -->
+      <div class="md:w-1/2 text-center md:text-left">
+        <h2 class="text-5xl font-bold mb-6 gradient-text">Mujeeb Ur Rehman</h2>
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed mb-8">
+          I'm a creative video editor and motion designer, specializing in turning raw footage into professional,
+          engaging videos for brands and creators. My mission is to help clients tell their story visually and connect
+          with their audience.
+        </p>
+        <!-- Social Links -->
+        <div class="flex justify-center md:justify-start gap-6">
+          <a href="https://www.linkedin.com/in/mujeeb-ur-rehman-a72450245/" target="_blank"
+            class="text-gray-400 hover:text-white text-2xl transition-transform duration-300 hover:scale-125">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="https://www.instagram.com/meems_production/" target="_blank"
+            class="text-gray-400 hover:text-white text-2xl transition-transform duration-300 hover:scale-125">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <!-- Corrected mail link -->
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=meemsproduction@gmail.com" target="_blank"
+            class="text-gray-400 hover:text-white text-2xl transition-transform duration-300 hover:scale-125">
+            <i class="fas fa-envelope"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="md:w-1/2 flex justify-center md:justify-end">
+        <div class="relative">
+          <img src="mujeeb ai.png" alt="Mujeeb Ur Rehman"
+            class="rounded-3xl shadow-2xl object-cover max-w-[450px] transition-transform duration-500 hover:scale-105 hover:rotate-1">
+          <!-- Subtle glow -->
+          <div
+            class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-purple-500 to-pink-500 opacity-20 blur-3xl -z-10">
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 px-6 md:px-12 bg-gray-900">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Expert Video Editing</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Service 1 -->
+        <div class="service-card h-64">
+          <div class="service-card-inner w-full h-full rounded-xl overflow-hidden">
+            <div class="service-card-front bg-gray-800 p-6 flex flex-col justify-center items-center">
+              <div class="text-4xl mb-4">🎬</div>
+              <h3 class="text-xl font-bold mb-2">Cinematic Editing</h3>
+              <p class="text-center text-gray-400">Transform raw footage into cinematic videos</p>
+            </div>
+            <div
+              class="service-card-back bg-gradient-to-br from-purple-500 to-pink-500 p-6 flex items-center justify-center">
+              <p class="text-center">Professional editing for YouTube, commercials, social media, and brand promos,
+                including color grading, sound design, motion graphics, and seamless storytelling.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card h-64">
+          <div class="service-card-inner w-full h-full rounded-xl overflow-hidden">
+            <div class="service-card-front bg-gray-800 p-6 flex flex-col justify-center items-center">
+              <div class="text-4xl mb-4">✂️</div>
+              <h3 class="text-xl font-bold mb-2">Short-Form Content</h3>
+              <p class="text-center text-gray-400">Engaging clips optimized for social media</p>
+            </div>
+            <div
+              class="service-card-back bg-gradient-to-br from-yellow-500 to-orange-500 p-6 flex items-center justify-center">
+              <p class="text-center">Craft eye-catching reels, shorts, and ads that capture attention and drive
+                engagement.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card h-64">
+          <div class="service-card-inner w-full h-full rounded-xl overflow-hidden">
+            <div class="service-card-front bg-gray-800 p-6 flex flex-col justify-center items-center">
+              <div class="text-4xl mb-4">📢</div>
+              <h3 class="text-xl font-bold mb-2">Brand & Promo Videos</h3>
+              <p class="text-center text-gray-400">Videos that highlight your brand</p>
+            </div>
+            <div
+              class="service-card-back bg-gradient-to-br from-blue-500 to-teal-500 p-6 flex items-center justify-center">
+              <p class="text-center">Create promotional videos and highlight reels that tell your story and boost brand
+                recognition.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card h-64">
+          <div class="service-card-inner w-full h-full rounded-xl overflow-hidden">
+            <div class="service-card-front bg-gray-800 p-6 flex flex-col justify-center items-center">
+              <div class="text-4xl mb-4">✨</div>
+              <h3 class="text-xl font-bold mb-2">Custom Edits & Effects</h3>
+              <p class="text-center text-gray-400">Tailored video solutions</p>
+            </div>
+            <div
+              class="service-card-back bg-gradient-to-br from-red-500 to-pink-500 p-6 flex items-center justify-center">
+              <p class="text-center">Add motion graphics, visual effects, and custom edits to make your content stand
+                out.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-20 px-6 md:px-12 bg-black text-white">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Our Work</h2>
+
+      <div class="flex justify-center mb-12 space-x-4">
+        <button class="filter-btn px-4 py-2 rounded-full filter-active" data-filter="all">All</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700"
+          data-filter="short">Short-Form</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700" data-filter="motion">Motion
+          Graphics</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700"
+          data-filter="cinematic">Cinematic</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700" data-filter="vfx">VFX</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700" data-filter="amv">Anime</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Short-Form Videos -->
+        <div class="portfolio-item" data-category="short">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/_MfeQK6L4w0" title="KayToo Meme Short"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">KayToo Meme Short</h3>
+        </div>
+
+        <div class="portfolio-item" data-category="short">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/p9FRDAh8Rw4" title="Creative Short Edit"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Creative Short Edit</h3>
+        </div>
+
+        <div class="portfolio-item" data-category="short">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/a2oD4p_G6vw" title="Brand Promo Short"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Brand Promo Short</h3>
+        </div>
+
+        <!-- Motion Graphics -->
+        <div class="portfolio-item" data-category="motion">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/x_i2Aa9brAs" title="Motion Graphics 1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Motion Graphics Showreel</h3>
+        </div>
+
+        <div class="portfolio-item" data-category="motion">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/5kY-0H7MlmI" title="Motion Graphics 2"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Explainer Animation</h3>
+        </div>
+
+        <!-- Cinematic -->
+        <div class="portfolio-item" data-category="cinematic">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/zGElIyR1zgw" title="Cinematic Visuals 1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Cinematic Visuals 1</h3>
+        </div>
+
+        <div class="portfolio-item" data-category="cinematic">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/SAyWuxckYkU" title="Cinematic Visuals 2"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Cinematic Visuals 2</h3>
+        </div>
+
+        <div class="portfolio-item" data-category="cinematic">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/jZiPEMba_2Q"
+              title="Mental Health Cinematic" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Mental Health Cinematic</h3>
+        </div>
+
+        <!-- VFX -->
+        <div class="portfolio-item" data-category="vfx">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/Ze1TfNpZAaM" title="Mobile Hologram VFX"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Mobile Hologram VFX</h3>
+        </div>
+        <!-- AMV -->
+        <!-- Anime / AMV Video 1 -->
+        <div class="portfolio-item" data-category="amv">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/gSQqFSOXrrs"
+              title="Demon Slayer - DNA Edit" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Demon Slayer - DNA Edit</h3>
+        </div>
+
+        <!-- Anime / AMV Video 2 -->
+        <div class="portfolio-item" data-category="amv">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/ih3cuwtPnC4"
+              title="One Piece - Drug Keep Falling Edit" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">One Piece - Drug Keep Falling Edit</h3>
+        </div>
+
+        <!-- Anime / AMV Video 3 -->
+        <div class="portfolio-item" data-category="amv">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/PB_3szNqGKU"
+              title="Tanjiro & Nezuko Emotional AMV" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">Tanjiro & Nezuko Emotional AMV</h3>
+        </div>
+
+        <!-- Anime / AMV Video 4 -->
+        <div class="portfolio-item" data-category="amv">
+          <div class="bg-gray-800 rounded-xl overflow-hidden aspect-video">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/o5KjYTMWy1s"
+              title="One Piece - Legends of the Sea AMV" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h3 class="mt-2 font-semibold text-white">One Piece - Legends of the Sea AMV</h3>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Stop all videos by resetting iframe src
+          document.querySelectorAll('iframe').forEach(iframe => {
+            const src = iframe.src;
+            iframe.src = '';
+            iframe.src = src;
+          });
+
+          const filter = button.getAttribute('data-filter');
+
+          portfolioItems.forEach(item => {
+            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+
+          // Update active button styles
+          filterButtons.forEach(btn => btn.classList.remove('filter-active'));
+          button.classList.add('filter-active');
+        });
+      });
+    </script>
+  </section>
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6 md:px-12 bg-black text-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">Let's Connect</h2>
+      <p class="mb-6 text-gray-400">Have a project in mind or just want to say hi? We'd love to hear from you.</p>
+
+      <a href="https://forms.gle/dnTkMGB3WKtdCaMm7" target="_blank">
+        <button
+          class="bg-gradient-to-r from-red-500 to-yellow-400 text-black font-semibold px-6 py-3 rounded-full hover:opacity-90 transition">
+          Get a Free Edit
+        </button>
+      </a>
+    </div>
+  </section>
